@@ -1,19 +1,17 @@
-public class Program{
-    public static void main(String[] args){
-        System.out.println("*****"+" "+"*****"+" "+"*****"+" "+"******");
-        System.out.println("*   *"+" "+"*   *"+" "+"*   *"+" "+"*     ");
-        System.out.println("*   *"+" "+"*   *"+" "+"*****"+" "+"******");
-        System.out.println("*   *"+" "+"*   *"+" "+"*    "+" "+"     *");
-        System.out.println("*****"+" "+"*****"+" "+"*    "+" "+"******");
+public class OOPSBannerApp {
+
+    public static void main(String[] args) {
+
+        String[] banner = {
+                String.join("   ", "  OOO  ", "  OOO  ", "  PPPP ", "  SSSS "),
+                String.join("   ", " O   O ", " O   O ", "  P   P", " S     "),
+                String.join("   ", " O   O ", " O   O ", "  PPPP ", "  SSS  "),
+                String.join("   ", " O   O ", " O   O ", "  P    ", "     S "),
+                String.join("   ", "  OOO  ", "  OOO  ", "  P    ", " SSSS  ")
+        };
+
+        for (String line : banner) {
+            System.out.println(line);
+        }
     }
 }
-
-git checkout -b <branch name>
-git add . 
-git commit -m "message"
-git push
-
-
-
-git branch
-git checkout <branch name> //to change branch
