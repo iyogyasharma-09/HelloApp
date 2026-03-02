@@ -1,28 +1,32 @@
-public class OOPSBannerApp {
+import java.util.*;
+public class PrintOOPS {
 
-    public static void main(String[] args) {
+    static class CharacterPatternMap {
 
-        String[] letterO = buildO();
-        String[] letterP = buildP();
-        String[] letterS = buildS();
+        private char character;
+        private String[] pattern;
 
-        String[] banner = new String[7];
-
-        for (int i = 0; i < 7; i++) {
-            banner[i] = String.join("   ",
-                    letterO[i],
-                    letterO[i],
-                    letterP[i],
-                    letterS[i]);
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
         }
 
-        for (String line : banner) {
-            System.out.println(line);
+        public char getCharacter() {
+            return character;
+        }
+
+        public String[] getPattern() {
+            return pattern;
         }
     }
 
-    public static String[] buildO() {
-        return new String[]{
+    public static void main(String[] args) {
+
+        // Create pattern map storage
+        Map<Character, CharacterPatternMap> patternLibrary = new HashMap<>();
+
+        // Define patterns
+        patternLibrary.put('O', new CharacterPatternMap('O', new String[]{
                 "  OOO  ",
                 " O   O ",
                 " O   O ",
@@ -30,30 +34,46 @@ public class OOPSBannerApp {
                 " O   O ",
                 " O   O ",
                 "  OOO  "
-        };
-    }
+        }));
 
-    public static String[] buildP() {
-        return new String[]{
-                "  PPPP ",
-                "  P   P",
-                "  PPPP ",
-                "  P    ",
-                "  P    ",
-                "  P    ",
-                "  P    "
-        };
-    }
+        patternLibrary.put('P', new CharacterPatternMap('P', new String[]{
+                " PPPP  ",
+                " P   P ",
+                " P   P ",
+                " PPPP  ",
+                " P     ",
+                " P     ",
+                " P     "
+        }));
 
-    public static String[] buildS() {
-        return new String[]{
+        patternLibrary.put('S', new CharacterPatternMap('S', new String[]{
                 "  SSSS ",
+                " S     ",
                 " S     ",
                 "  SSS  ",
                 "     S ",
-                " S   S ",
-                " S   S ",
-                "  SSS  "
-        };
+                "     S ",
+                " SSSS  "
+        }));
+
+        String word = "OOPS";
+        int height = 7;
+
+        // Print banner horizontally
+        for (int row = 0; row < height; row++) {
+
+            StringBuilder line = new StringBuilder();
+
+            for (char c : word.toCharArray()) {
+
+                CharacterPatternMap pattern = patternLibrary.get(c);
+
+                if (pattern != null) {
+                    line.append(pattern.getPattern()[row]).append("  ");
+                }
+            }
+
+            System.out.println(line);
+        }
     }
 }
